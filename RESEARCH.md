@@ -4,7 +4,7 @@ Consulta: **25 de outubro de 2026**. Briefing recebido como arquivo de texto; n�
 
 ## Marcas e catálogo administrável
 
-O responsável confirmou que a TOP3D trabalha com **Multfila, 3D Brothers, Voolt3D, 3D Prime e ELEGOO**. Essa lista foi usada na nova seção Marcas e no painel de cadastro; não se afirmou que a loja é distribuidora oficial ou que um SKU específico está em estoque.
+O responsável confirmou que a TOP3D trabalha com **Multfila, 3D Brothers, Voolt3D, 3D Prime e ELEGOO** e, em 11 de dezembro de 2026, acrescentou **SUNLU e Flashforge**. Essa lista foi usada na seção Marcas e no painel de cadastro; não se afirmou que a loja é distribuidora oficial ou que um SKU específico está em estoque.
 
 Fontes consultadas para os textos básicos:
 
@@ -13,6 +13,8 @@ Fontes consultadas para os textos básicos:
 - Voolt3D: https://voolt3d.com.br/ — linhas PLA Velvet, V-Silk e PETG HF. Foto do PLA Dourado V-Silk e logo da loja oficial.
 - 3D Prime: https://3dprime.com.br/ — linhas PLA Basic e PLA Premium HT High Speed. Foto do PLA Basic Branco e logo oficiais.
 - ELEGOO: https://us.elegoo.com/pages/elegoo-filaments e https://us.elegoo.com/collections/filaments — materiais PLA/PETG, acabamentos Silk e opções TPU. Foto e logo oficiais.
+- SUNLU (consulta de 11/12/2026): https://www.sunlu.com/ e https://store.sunlu.com/collections/pla-plus-2-0-pla-2-0 — materiais PLA, PLA+, PETG e ABS. Logo institucional e fotografia de PLA+ 2.0 Sunny Orange da própria marca.
+- Flashforge (consulta de 11/12/2026): https://www.flashforge.com/collections/filament e https://www.flashforge.com/products/pla-silk — materiais PLA/PETG e acabamentos PLA Silk+. Fotografia oficial de um vaso geométrico; logo da versão colorida recomendada do kit oficial em https://www.flashforge.com/pages/press.
 
 Fotos e logos foram salvos em `front/public/images/brands/`; as fontes estão em `ASSETS.md`. Não foram copiados preços, promoções, avaliações ou condições comerciais dos fabricantes para o catálogo da TOP3D. O cadastro real passa a ser feito pela administradora no Supabase.
 

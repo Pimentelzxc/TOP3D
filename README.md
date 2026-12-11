@@ -29,7 +29,7 @@ Validação: `npm run lint` e `npm test`. O build também executa a checagem est
 - Hero com render conceitual e resposta leve ao cursor; respeito a movimento reduzido.
 - Cards educativos, comparativo com abas e assistente de cinco perguntas.
 - Catálogo com pesquisa, filtros de material/marca/cor, ordenação, carrossel com swipe, modal e compartilhamento nativo ou clipboard.
-- Seção **Marcas** com abas para Multfila, 3D Brothers, Voolt3D, 3D Prime e ELEGOO, fotos/logos locais, informações verificadas, consultas por marca e filtro direto no catálogo.
+- Seção **Marcas** com abas para Multfila, 3D Brothers, Voolt3D, 3D Prime, ELEGOO, SUNLU e Flashforge, fotos/logos locais, informações verificadas, consultas por marca e filtro direto no catálogo.
 - Painel **`/admin`** com login por e-mail/senha, recuperação de acesso, pesquisa, contadores reais, cadastro/edição/exclusão e publicação de produtos.
 - Upload de fotos, prévia do cadastro, rascunhos, preço/estoque opcionais e persistência online. A autorização é aplicada no banco via Row Level Security.
 - Galeria em bento com lightbox preservada em `Gallery.tsx`, temporariamente fora da página e da navegação a pedido do responsável.
@@ -43,7 +43,7 @@ Leia [RESEARCH.md](RESEARCH.md) antes da publicação comercial. Os contatos e p
 
 1. Copie `front/.env.example` para `front/.env.local` e preencha `VITE_SITE_URL` com o domínio público real. O WhatsApp **+55 (41) 99776-5420**, informado pelo responsável, já está configurado; `VITE_WHATSAPP_NUMBER` permite substituí-lo no deploy. Variáveis VITE são públicas; não inclua segredos.
 2. Edite `front/src/data/company.ts`: endereço, e-mail, horários e URLs jurídicas aprovadas. A logo já usa a imagem pública do Instagram, salva localmente; pode ser substituída por um arquivo de maior resolução. Sem URLs aprovadas, links legais não aparecem.
-3. Ative o backend conforme [back/README.md](back/README.md): execute as duas migrações, crie a conta administrativa e configure as variáveis públicas do Supabase na Vercel. Depois cadastre produtos em **`/admin`**. Somente produtos publicados aparecem no catálogo. `front/src/data/products.ts` permanece como fallback estático quando não há conexão configurada.
+3. Ative o backend conforme [back/README.md](back/README.md): execute as migrações em ordem, crie a conta administrativa e configure as variáveis públicas do Supabase na Vercel. Para um catálogo já configurado, a migração `004_add_sunlu_flashforge.sql` libera SUNLU e Flashforge sem alterar os produtos existentes. Depois cadastre produtos em **`/admin`**. Somente produtos publicados aparecem no catálogo. `front/src/data/products.ts` permanece como fallback estático quando não há conexão configurada.
 4. Cadastre avaliações reais e fontes em `front/src/data/testimonials.ts`. A seção fica oculta quando vazia.
 
 Os CTAs de atendimento e o botão flutuante abrem o WhatsApp da loja com mensagens específicas para especialista, catálogo, opções, material, produto, FAQ, contato e rodapé. O assistente inclui o material sugerido e as cinco respostas na mensagem. O Instagram tem botão separado no navbar, além dos links institucionais. Nenhuma mensagem é enviada automaticamente.

@@ -278,6 +278,41 @@ test("migração libera acessórios sem alterar produtos existentes ou aceitar c
   );
 });
 
+test("migração permite cadastrar SUNLU e Flashforge sem alterar produtos nem liberar marcas desconhecidas", async () => {
+  const before = (await db.query("select * from public.top3d_catalog_products where id=$1", [productId])).rows;
+  const migration = await readFile(
+    new URL("../../back/migrations/004_add_sunlu_flashforge.sql", import.meta.url),
+    "utf8",
+  );
+  await db.exec(migration);
+  await db.exec(migration);
+  assert.deepEqual(
+    (await db.query("select * from public.top3d_catalog_products where id=$1", [productId])).rows,
+    before,
+  );
+  for (const brand of ["SUNLU", "Flashforge"]) {
+    const result = await asRole("authenticated", admin, (tx) => tx.query(
+      `insert into public.top3d_catalog_products(name,category,brand,description,image_path,published)
+       values('Filamento de teste','PLA',$1,'Filamento para projetos de teste.',$2,true) returning id`,
+      [brand, `${admin}/55555555-5555-4555-8555-555555555555.webp`],
+    ));
+    const id = result.rows[0].id;
+    assert.equal((await asRole("anon", null, (tx) => tx.query(
+      "select brand from public.top3d_catalog_products where id=$1", [id],
+    ))).rows[0].brand, brand);
+    await assert.rejects(() => asRole("authenticated", viewer, (tx) => tx.query(
+      "insert into public.top3d_catalog_products(name,category,brand,description,image_path) values('Outro produto','PLA',$1,'Produto sem autorização.',$2)",
+      [brand, `${admin}/55555555-5555-4555-8555-555555555555.webp`],
+    )), /row-level security/);
+    await assert.rejects(() => asRole("authenticated", admin, (tx) => tx.query(
+      "update public.top3d_catalog_products set brand='Marca desconhecida' where id=$1", [id],
+    )), /check constraint/);
+    await asRole("authenticated", admin, (tx) => tx.query(
+      "delete from public.top3d_catalog_products where id=$1", [id],
+    ));
+  }
+});
+
 after(async () => {
   await db.close();
 });

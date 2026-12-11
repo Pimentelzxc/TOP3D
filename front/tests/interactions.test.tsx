@@ -200,7 +200,7 @@ test("FAQ abre e fecha respostas com estado acessível", async () => {
   await view.dispose();
 });
 
-test("as cinco marcas têm imagens e a aba encaminha a seleção ao catálogo", async () => {
+test("as sete marcas têm imagens e a aba encaminha a seleção ao catálogo", async () => {
   let selection = "";
   const view = await render(
     <Brands
@@ -209,13 +209,15 @@ test("as cinco marcas têm imagens e a aba encaminha a seleção ao catálogo", 
       }}
     />,
   );
-  assert.equal(view.node.querySelectorAll('[role="tab"]').length, 5);
+  assert.equal(view.node.querySelectorAll('[role="tab"]').length, 7);
   for (const name of [
     "Multfila",
     "3D Brothers",
     "Voolt3D",
     "3D Prime",
     "ELEGOO",
+    "SUNLU",
+    "Flashforge",
   ])
     assert.ok(view.node.querySelector(`img[alt="${name}"]`));
   assert.ok(
@@ -239,7 +241,7 @@ test("as cinco marcas têm imagens e a aba encaminha a seleção ao catálogo", 
     ),
   );
   assert.equal(
-    view.node.querySelector("#brand-tab-elegoo")!.getAttribute("aria-selected"),
+    view.node.querySelector("#brand-tab-flashforge")!.getAttribute("aria-selected"),
     "true",
   );
   await view.dispose();

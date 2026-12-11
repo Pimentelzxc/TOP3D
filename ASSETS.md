@@ -2,7 +2,7 @@
 
 ## Marcas comercializadas
 
-Lista confirmada pelo responsável: Multfila, 3D Brothers, Voolt3D, 3D Prime e ELEGOO. Os cinco logos e cinco fotos estão em `front/public/images/brands/`, em WebP local. Foram apenas redimensionados/comprimidos, sem redesenho por IA ou remoção de marcas. São referências das marcas, sem importar preços, promoções ou afirmar disponibilidade de SKUs na TOP3D. Marcas e fotografias pertencem aos seus titulares.
+Lista confirmada pelo responsável: Multfila, 3D Brothers, Voolt3D, 3D Prime, ELEGOO, SUNLU e Flashforge. Os sete logos e sete fotos estão em `front/public/images/brands/`, em WebP local. Foram apenas redimensionados/comprimidos, com remoção de margens transparentes vazias dos novos logos, sem redesenho por IA ou remoção de marcas. São referências das marcas, sem importar preços, promoções ou afirmar disponibilidade de SKUs na TOP3D. Marcas e fotografias pertencem aos seus titulares.
 
 | Marca | Arquivos locais (prefixo) | Fontes |
 | --- | --- | --- |
@@ -11,8 +11,10 @@ Lista confirmada pelo responsável: Multfila, 3D Brothers, Voolt3D, 3D Prime e E
 | Voolt3D | `voolt-logo.webp`, `voolt-photo.webp` | [Loja oficial](https://voolt3d.com.br/), [PLA Dourado V-Silk](https://voolt3d.com.br/produtos/filamento-pla-dourado-v-silk-premium/) |
 | 3D Prime | `prime-logo.webp`, `prime-photo.webp` | [Site oficial: logo e PLA Basic Branco](https://3dprime.com.br/) |
 | ELEGOO | `elegoo-logo.webp`, `elegoo-photo.webp` | [Coleção oficial: logo e Silk PLA azul/violeta](https://us.elegoo.com/collections/filaments) |
+| SUNLU | `sunlu-logo.webp`, `sunlu-photo.webp` | [Logo institucional](https://www.sunlu.com/), [foto oficial de PLA+ 2.0 Sunny Orange e peça impressa](https://store.sunlu.com/products/moq-6kg-pla-2-0-upgraded-pla-pla-plus-3d-printer-filament-1kg) |
+| Flashforge | `flashforge-logo.webp`, `flashforge-photo.webp` | [Logo do kit oficial de imprensa](https://www.flashforge.com/pages/press), [vaso geométrico em PLA Silk+](https://www.flashforge.com/products/pla-silk) |
 
-As fontes das fotos e dos textos básicos também são acessíveis na seção de marcas do site. Não foi atribuída uma licença aberta a materiais sem comprovação. O vínculo de revenda das cinco marcas foi informado pela TOP3D, não inferido das fotografias.
+As fontes das fotos e dos textos básicos também são acessíveis na seção de marcas do site. Não foi atribuída uma licença aberta a materiais sem comprovação. O vínculo de revenda das sete marcas foi informado pela TOP3D, não inferido das fotografias.
 
 Composições conceituais: **Imagegen integrado**, modo padrão, geração original sem referências de terceiros. Imagens identificadas como ilustrativas na interface. Não são fotos reais da TOP3D.
 

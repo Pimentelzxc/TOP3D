@@ -68,6 +68,12 @@ test("formulário rejeita nomes vazios, marcas desconhecidas, preços negativos 
   );
   assert.throws(() => validateProductForm(form, ""));
 });
+test("o cadastro aceita produtos das marcas SUNLU e Flashforge", () => {
+  for (const brand of ["SUNLU", "Flashforge"]) {
+    assert.equal(validateProductForm({ ...form, brand }, "photo.webp").brand, brand);
+  }
+});
+
 test("upload valida o conteúdo da imagem e o tamanho, não apenas a extensão", async () => {
   await assert.rejects(
     () =>

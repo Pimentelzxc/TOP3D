@@ -2823,11 +2823,14 @@ select {
 }
 .brand-tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(7, minmax(160px, 1fr));
   border: 1px solid var(--line);
   border-radius: 9px 9px 0 0;
   overflow: hidden;
   background: #1d1913;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8d7134 transparent;
 }
 .brand-tabs > button {
   position: relative;
@@ -2863,7 +2866,9 @@ select {
 }
 .brand-logo-voolt,
 .brand-logo-prime,
-.brand-logo-elegoo {
+.brand-logo-elegoo,
+.brand-logo-sunlu,
+.brand-logo-flashforge {
   background: #faf8f3;
 }
 .brand-tab-number {

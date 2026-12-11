@@ -87,6 +87,35 @@ export const brands: Brand[] = [
     photoSource: "https://us.elegoo.com/collections/filaments",
     origin: "Impressoras e materiais para impressão 3D",
   },
+  {
+    id: "sunlu",
+    name: "SUNLU",
+    logo: "/images/brands/sunlu-logo.webp",
+    image: "/images/brands/sunlu-photo.webp",
+    imageAlt: "Bobina SUNLU PLA+ 2.0 laranja ao lado de uma peça funcional impressa",
+    heading: "Uma nova cor para cada próxima ideia.",
+    description:
+      "A SUNLU desenvolve filamentos e soluções para impressão 3D. Seu portfólio reúne PLA, PLA+, PETG e ABS, além de linhas com diferentes cores e acabamentos para projetos criativos e funcionais.",
+    materials: ["PLA", "PLA+", "PETG", "ABS"],
+    website: "https://www.sunlu.com/",
+    photoSource:
+      "https://store.sunlu.com/products/moq-6kg-pla-2-0-upgraded-pla-pla-plus-3d-printer-filament-1kg",
+    origin: "Filamentos e soluções para impressão 3D",
+  },
+  {
+    id: "flashforge",
+    name: "Flashforge",
+    logo: "/images/brands/flashforge-logo.webp",
+    image: "/images/brands/flashforge-photo.webp",
+    imageAlt: "Vaso geométrico impresso com filamento Flashforge PLA Silk+",
+    heading: "Texturas e brilho que valorizam cada camada.",
+    description:
+      "A Flashforge reúne impressoras, acessórios e filamentos para impressão 3D. Entre seus materiais estão PLA, PETG e a linha PLA Silk+, com opções de acabamento brilhante para dar destaque às suas criações.",
+    materials: ["PLA", "PETG", "PLA Silk+", "Acabamentos especiais"],
+    website: "https://www.flashforge.com/collections/filament",
+    photoSource: "https://www.flashforge.com/products/pla-silk",
+    origin: "Tecnologia, materiais e acabamentos",
+  },
 ];
 export const brandNames = brands.map((brand) => brand.name);
 export const materialOptions = [
