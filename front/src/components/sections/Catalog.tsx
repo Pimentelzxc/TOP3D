@@ -7,7 +7,6 @@ import {
   PackageSearch,
   Search,
   Share2,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import type { Product } from "../../types";
@@ -29,8 +28,7 @@ export default function Catalog({
   const [query, setQuery] = useState(""),
     [material, setMaterial] = useState("Todos"),
     [color, setColor] = useState("Todas"),
-    [sort, setSort] = useState("default"),
-    [filters, setFilters] = useState(false);
+    [sort, setSort] = useState("default");
   const [selected, setSelected] = useState<Product | null>(null),
     [shareStatus, setShareStatus] = useState("");
   const track = useRef<HTMLDivElement>(null);
@@ -123,73 +121,67 @@ export default function Catalog({
                   </button>
                 )}
               </label>
-              <button
-                className={`icon-button ${filters ? "selected" : ""}`}
-                aria-label="Filtros e ordenação"
-                aria-expanded={filters}
-                aria-controls="catalog-filters"
-                onClick={() => setFilters(!filters)}
-              >
-                <SlidersHorizontal size={19} />
-              </button>
             </div>
           </div>
-          {filters && (
-            <div id="catalog-filters" className="advanced-filters">
-              <label>
-                Marca
-                <select
-                  value={brand}
-                  onChange={(e) => setBrand(e.target.value)}
-                >
-                  <option>Todas</option>
-                  {[
-                    ...new Set([
-                      ...brandNames,
-                      ...confirmed.map((p) => p.brand).filter(Boolean),
-                    ]),
-                  ].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Cor
-                <select
-                  value={color}
-                  onChange={(e) => setColor(e.target.value)}
-                >
-                  <option>Todas</option>
-                  {[
-                    ...new Set(confirmed.map((p) => p.color).filter(Boolean)),
-                  ].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Ordenar
-                <select value={sort} onChange={(e) => setSort(e.target.value)}>
-                  <option value="default">Destaques</option>
-                  <option value="name">Nome A–Z</option>
-                  <option value="price">Menor preço confirmado</option>
-                </select>
-              </label>
-              <button
-                className="text-link"
-                onClick={() => {
-                  setQuery("");
-                  setMaterial("Todos");
-                  setBrand("Todas");
-                  setColor("Todas");
-                  setSort("default");
-                }}
+          <div
+            id="catalog-filters"
+            className="advanced-filters"
+            role="group"
+            aria-label="Filtros e ordenação"
+          >
+            <label>
+              Marca
+              <select
+                value={brand}
+                onChange={(e) => setBrand(e.target.value)}
               >
-                Limpar filtros
-                <X size={15} />
-              </button>
-            </div>
-          )}
+                <option>Todas</option>
+                {[
+                  ...new Set([
+                    ...brandNames,
+                    ...confirmed.map((p) => p.brand).filter(Boolean),
+                  ]),
+                ].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Cor
+              <select
+                value={color}
+                onChange={(e) => setColor(e.target.value)}
+              >
+                <option>Todas</option>
+                {[
+                  ...new Set(confirmed.map((p) => p.color).filter(Boolean)),
+                ].map((v) => (
+                  <option key={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Ordenar
+              <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                <option value="default">Destaques</option>
+                <option value="name">Nome A–Z</option>
+                <option value="price">Menor preço confirmado</option>
+              </select>
+            </label>
+            <button
+              className="text-link"
+              onClick={() => {
+                setQuery("");
+                setMaterial("Todos");
+                setBrand("Todas");
+                setColor("Todas");
+                setSort("default");
+              }}
+            >
+              Limpar filtros
+              <X size={15} />
+            </button>
+          </div>
           {brand !== "Todas" && (
             <div className="catalog-brand-filter">
               <span>

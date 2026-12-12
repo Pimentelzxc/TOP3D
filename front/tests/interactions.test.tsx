@@ -89,11 +89,8 @@ test("catálogo oculta produtos sem verificação e filtra produtos confirmados"
   const view = await render(<Catalog />);
   assert.match(view.node.textContent || "", /Produto de teste/);
   assert.doesNotMatch(view.node.textContent || "", /Produto não verificado/);
-  const filter = view.node.querySelector<HTMLButtonElement>(
-    '[aria-label="Filtros e ordenação"]',
-  )!;
-  await act(async () => filter.click());
-  assert.ok(view.node.querySelector("#catalog-filters"));
+  assert.ok(view.node.querySelector('#catalog-filters[role="group"]'));
+  assert.equal(view.node.querySelector('button[aria-controls="catalog-filters"]'), null);
   const brand = view.node.querySelector<HTMLSelectElement>("select")!;
   await act(async () => {
     brand.value = "Marca teste";
@@ -117,6 +114,10 @@ test("catálogo oculta produtos sem verificação e filtra produtos confirmados"
       .click(),
   );
   assert.equal(view.node.querySelector("dialog"), null);
+  await click(view.node, "Limpar filtros");
+  assert.ok(view.node.querySelector("#catalog-filters"));
+  assert.equal(brand.value, "Todas");
+  assert.match(view.node.textContent || "", /Outro produto/);
   await view.dispose();
   products.length = 0;
 });
